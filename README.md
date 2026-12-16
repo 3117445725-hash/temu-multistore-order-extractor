@@ -4,21 +4,21 @@ Official public distribution repository for the Temu multi-store order extractor
 
 ## Latest release
 
-The current release is **v1.2.0**.
+The current release is **v1.2.1**.
 
 Download the ZIP that matches your browser from the [Releases page](https://github.com/3117445725-hash/temu-multistore-order-extractor/releases).
 
 | Browser | Release asset |
 |---|---|
-| Chrome | `TemuOrderExtractor-chrome-v1.2.0.zip` |
-| Edge | `TemuOrderExtractor-edge-v1.2.0.zip` |
-| Brave | `TemuOrderExtractor-brave-v1.2.0.zip` |
-| Opera | `TemuOrderExtractor-opera-v1.2.0.zip` |
-| Vivaldi | `TemuOrderExtractor-vivaldi-v1.2.0.zip` |
-| 360 Browser | `TemuOrderExtractor-360-v1.2.0.zip` |
-| QQ Browser | `TemuOrderExtractor-qq-v1.2.0.zip` |
-| Firefox | `TemuOrderExtractor-firefox-v1.2.0.zip` |
-| Safari | `TemuOrderExtractor-safari-v1.2.0.zip` |
+| Chrome | `TemuOrderExtractor-chrome-v1.2.1.zip` |
+| Edge | `TemuOrderExtractor-edge-v1.2.1.zip` |
+| Brave | `TemuOrderExtractor-brave-v1.2.1.zip` |
+| Opera | `TemuOrderExtractor-opera-v1.2.1.zip` |
+| Vivaldi | `TemuOrderExtractor-vivaldi-v1.2.1.zip` |
+| 360 Browser | `TemuOrderExtractor-360-v1.2.1.zip` |
+| QQ Browser | `TemuOrderExtractor-qq-v1.2.1.zip` |
+| Firefox | `TemuOrderExtractor-firefox-v1.2.1.zip` |
+| Safari | `TemuOrderExtractor-safari-v1.2.1.zip` |
 
 Release assets include the browser extension, bundled Excel template and local workbook-generation engine. SHA-256 values are published in `checksums.json`.
 
@@ -35,9 +35,9 @@ For browser-specific notes and limitations, see [INSTALL.md](INSTALL.md).
 ## Design
 
 - Browser-only order processing and Excel generation.
-- No local Python service or localhost listener is required.
+- No local Python service, localhost listener, command window or separate runtime is required.
 - Order, recipient and price data remain in the browser's local extension storage.
-- The extension checks this repository's public latest release for updates.
+- The extension checks this repository's public latest release for updates. The update source is preconfigured; no manual repository entry is required.
 - Browser-store releases must follow each store's signing and review requirements.
 
 ## Compatibility note

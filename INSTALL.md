@@ -19,7 +19,7 @@ Supported build targets: Chrome, Edge, Brave, Opera, Vivaldi, 360 and QQ Browser
 
 ## Firefox
 
-1. Download `TemuOrderExtractor-firefox-v1.2.0.zip`.
+1. Download `TemuOrderExtractor-firefox-v1.2.1.zip`.
 2. Extract it.
 3. For temporary testing, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json`.
 4. Temporary add-ons are removed when Firefox closes. A persistent release requires Mozilla signing and distribution.
@@ -30,16 +30,16 @@ The Safari target is a build artifact only. Safari distribution requires Apple's
 
 ## Data handling
 
-The extension processes Temu order details and generates the workbook locally in the browser. It does not need a Python process, local HTTP service, or localhost port. The GitHub connection is used only to check public release metadata and download extension packages.
+The extension processes Temu order details and generates the workbook locally in the browser. It does not need a Python process, local HTTP service, command window, or localhost port. The GitHub connection is used only to check public release metadata and download extension packages.
 
 Recipient information is accessed only through the normal authorization and disclosure controls presented by Temu. The extension does not bypass Temu account permissions.
 
 ## Updating
 
-The extension popup includes a **Cloud Update** section. Enter:
+The extension popup includes a **Cloud Update** section. The update source is preconfigured as:
 
 `3117445725-hash/temu-multistore-order-extractor`
 
-Save the repository and select **Check cloud version**. If a newer release exists, choose **Download new package**.
+When the popup opens, the extension automatically checks the latest public release. If a newer release exists, choose **Download new package**.
 
 A manually loaded developer-mode extension cannot silently replace its own files. After downloading a new package, extract it and reload or replace the unpacked extension from the browser's extension management page. Browser-store installations use their respective signed store update channels.

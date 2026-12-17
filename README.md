@@ -52,6 +52,17 @@ See the [Privacy Policy](PRIVACY.md). The extension processes order and recipien
 
 A separate Chrome Web Store submission package is being prepared for Unlisted distribution. It is not yet published. Once installed from the Chrome Web Store, Chrome will manage extension updates through the official store channel. The public ZIP releases remain for developer-mode installation on other supported browsers.
 
+## Chrome Web Store update automation
+
+The first Chrome Web Store item must be created and submitted manually in the Developer Dashboard. After the Unlisted item has been published once, the repository includes a manual GitHub Actions workflow at `.github/workflows/publish-cws.yml` for subsequent Chrome Web Store API v2 uploads and submissions.
+
+Before running the workflow:
+1. Upload a CWS-specific ZIP as a GitHub Release asset named `TemuOrderExtractor-chrome-cws-vX.Y.Z.zip` under tag `vX.Y.Z`.
+2. Add these encrypted GitHub Actions repository secrets: `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, and `CWS_REFRESH_TOKEN`.
+3. Run **Publish Chrome Web Store Unlisted update** from Actions and enter the matching version.
+
+The workflow uses Chrome Web Store API v2. It uploads the exact versioned ZIP, checks upload status, and submits the update for review. It does not bypass Google's review process. Never put OAuth credentials in source files or chat messages.
+
 ## Scope
 
 This repository contains public installation packages, release notes, checksums and installation documentation only. It does not contain the development workspace, local helper scripts, credentials, or data collected from Temu orders.

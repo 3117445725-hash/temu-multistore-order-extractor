@@ -1,0 +1,101 @@
+name: Publish Chrome Web Store Unlisted update
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version, without v (example: 1.2.9)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-web-store-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate version and required secrets
+        env:
+          VERSION: ${{ inputs.version }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || { echo "Invalid version"; exit 1; }
+          for key in CWS_PUBLISHER_ID CWS_EXTENSION_ID CWS_CLIENT_ID CWS_CLIENT_SECRET CWS_REFRESH_TOKEN; do
+            [[ -n "${!key}" ]] || { echo "Missing GitHub Actions secret: $key"; exit 1; }
+          done
+
+      - name: Download the matching Chrome Web Store package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          ASSET="TemuOrderExtractor-chrome-cws-v${VERSION}.zip"
+          mkdir -p "$RUNNER_TEMP/cws"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir "$RUNNER_TEMP/cws"
+          ZIP="$RUNNER_TEMP/cws/$ASSET"
+          test -s "$ZIP"
+          unzip -t "$ZIP"
+          PACKAGE_VERSION="$(unzip -p "$ZIP" manifest.json | jq -r '.version')"
+          test "$PACKAGE_VERSION" = "$VERSION" || { echo "Manifest version $PACKAGE_VERSION does not match $VERSION"; exit 1; }
+          echo "CWS_ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Obtain Chrome Web Store API v2 access token
+        env:
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          TOKEN_RESPONSE="$(curl --fail-with-body -sS -X POST https://oauth2.googleapis.com/token \
+            -d "client_id=$CWS_CLIENT_ID" \
+            -d "client_secret=$CWS_CLIENT_SECRET" \
+            -d "refresh_token=$CWS_REFRESH_TOKEN" \
+            -d "grant_type=refresh_token")"
+          ACCESS_TOKEN="$(printf '%s' "$TOKEN_RESPONSE" | jq -r '.access_token // empty')"
+          test -n "$ACCESS_TOKEN" || { echo "Google OAuth did not return an access token"; exit 1; }
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "CWS_ACCESS_TOKEN=$ACCESS_TOKEN" >> "$GITHUB_ENV"
+
+      - name: Upload package to Chrome Web Store API v2
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+        run: |
+          set -euo pipefail
+          URL="https://chromewebstore.googleapis.com/upload/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:upload"
+          RESPONSE="$(curl --fail-with-body -sS -X POST -H "Authorization: Bearer $CWS_ACCESS_TOKEN" -T "$CWS_ZIP" "$URL")"
+          echo "$RESPONSE" | jq .
+          STATE="$(printf '%s' "$RESPONSE" | jq -r '.uploadState // empty')"
+          for attempt in $(seq 1 24); do
+            [[ "$STATE" == "IN_PROGRESS" ]] || break
+            sleep 5
+            STATUS="$(curl --fail-with-body -sS -H "Authorization: Bearer $CWS_ACCESS_TOKEN" \
+              "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:fetchStatus")"
+            STATE="$(printf '%s' "$STATUS" | jq -r '.uploadState // empty')"
+            echo "$STATUS" | jq .
+          done
+          [[ "$STATE" != "IN_PROGRESS" ]] || { echo "Chrome Web Store upload is still in progress"; exit 1; }
+          [[ "$STATE" != *FAIL* && "$STATE" != *ERROR* ]] || { echo "Chrome Web Store upload failed"; exit 1; }
+
+      - name: Submit the uploaded version for review
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+        run: |
+          set -euo pipefail
+          URL="https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:publish"
+          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $CWS_ACCESS_TOKEN" "$URL" | jq .
+          curl --fail-with-body -sS -H "Authorization: Bearer $CWS_ACCESS_TOKEN" \
+            "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:fetchStatus" | jq .

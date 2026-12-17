@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "latestVersion": "1.2.9",
+  "publishedAt": "2026-12-17T03:20:00Z",
+  "releaseUrl": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/tag/v1.2.9",
+  "packages": {
+    "360": {
+      "name": "TemuOrderExtractor-360-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-360-v1.2.9.zip"
+    },
+    "chrome": {
+      "name": "TemuOrderExtractor-chrome-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-chrome-v1.2.9.zip"
+    },
+    "edge": {
+      "name": "TemuOrderExtractor-edge-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-edge-v1.2.9.zip"
+    },
+    "firefox": {
+      "name": "TemuOrderExtractor-firefox-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-firefox-v1.2.9.zip"
+    },
+    "qq": {
+      "name": "TemuOrderExtractor-qq-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-qq-v1.2.9.zip"
+    },
+    "brave": {
+      "name": "TemuOrderExtractor-brave-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-brave-v1.2.9.zip"
+    },
+    "opera": {
+      "name": "TemuOrderExtractor-opera-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-opera-v1.2.9.zip"
+    },
+    "vivaldi": {
+      "name": "TemuOrderExtractor-vivaldi-v1.2.9.zip",
+      "url": "https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/download/v1.2.9/TemuOrderExtractor-vivaldi-v1.2.9.zip"
+    }
+  }
+}

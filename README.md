@@ -44,6 +44,14 @@ For browser-specific notes and limitations, see [INSTALL.md](INSTALL.md).
 
 The 360 and QQ browser packages require a Chromium kernel with the extension APIs used by the build. Safari distribution requires Apple's Safari Web Extension signing and packaging workflow; the ZIP alone is not a signed Safari App Store extension.
 
+## Privacy
+
+See the [Privacy Policy](PRIVACY.md). The extension processes order and recipient details locally in the browser and exports the workbook to the user's device; it does not send order or recipient records to the publisher.
+
+## Chrome Web Store distribution
+
+A separate Chrome Web Store submission package is being prepared for Unlisted distribution. It is not yet published. Once installed from the Chrome Web Store, Chrome will manage extension updates through the official store channel. The public ZIP releases remain for developer-mode installation on other supported browsers.
+
 ## Scope
 
 This repository contains public installation packages, release notes, checksums and installation documentation only. It does not contain the development workspace, local helper scripts, credentials, or data collected from Temu orders.

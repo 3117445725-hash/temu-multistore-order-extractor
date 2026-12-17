@@ -4,21 +4,21 @@ Official public distribution repository for the Temu multi-store order extractor
 
 ## Latest release
 
-The latest public ZIP release is **v1.2.7**. A Chrome Web Store Unlisted submission package for v1.2.8 is prepared separately and is not yet published.
+The latest public ZIP release is **v1.2.9**. Download the browser-specific package from the [v1.2.9 release](https://github.com/3117445725-hash/temu-multistore-order-extractor/releases/tag/v1.2.9).
 
 Download the ZIP that matches your browser from the [Releases page](https://github.com/3117445725-hash/temu-multistore-order-extractor/releases).
 
 | Browser | Release asset |
 |---|---|
-| Chrome | `TemuOrderExtractor-chrome-v1.2.7.zip` |
-| Edge | `TemuOrderExtractor-edge-v1.2.7.zip` |
-| Brave | `TemuOrderExtractor-brave-v1.2.7.zip` |
-| Opera | `TemuOrderExtractor-opera-v1.2.7.zip` |
-| Vivaldi | `TemuOrderExtractor-vivaldi-v1.2.7.zip` |
-| 360 Browser | `TemuOrderExtractor-360-v1.2.7.zip` |
-| QQ Browser | `TemuOrderExtractor-qq-v1.2.7.zip` |
-| Firefox | `TemuOrderExtractor-firefox-v1.2.7.zip` |
-| Safari | `TemuOrderExtractor-safari-v1.2.7.zip` |
+| Chrome | `TemuOrderExtractor-chrome-v1.2.9.zip` |
+| Edge | `TemuOrderExtractor-edge-v1.2.9.zip` |
+| Brave | `TemuOrderExtractor-brave-v1.2.9.zip` |
+| Opera | `TemuOrderExtractor-opera-v1.2.9.zip` |
+| Vivaldi | `TemuOrderExtractor-vivaldi-v1.2.9.zip` |
+| 360 Browser | `TemuOrderExtractor-360-v1.2.9.zip` |
+| QQ Browser | `TemuOrderExtractor-qq-v1.2.9.zip` |
+| Firefox | `TemuOrderExtractor-firefox-v1.2.9.zip` |
+| Safari | `TemuOrderExtractor-safari-v1.2.9.zip` |
 
 Release assets include the browser extension, bundled Excel template and local workbook-generation engine. SHA-256 values are published in `checksums.json`.
 
@@ -37,7 +37,7 @@ For browser-specific notes and limitations, see [INSTALL.md](INSTALL.md).
 - Browser-only order processing and Excel generation.
 - No local Python service, localhost listener, command window or separate runtime is required.
 - Order, recipient and price data remain in the browser's local extension storage.
-- Non-store ZIP builds can check this repository's public latest release for updates. The Chrome Web Store submission build removes the GitHub ZIP updater and relies on Chrome Web Store automatic updates.
+- Non-store ZIP builds can check this repository's public latest release for updates. The Chrome ZIP build checks the static cloud manifest at `update-manifest.json` first, with the GitHub Releases API as a fallback. It offers the matching browser ZIP for download; unpacked Chrome installations still require the browser's normal extension reload/update confirmation.
 - Browser-store releases must follow each store's signing and review requirements.
 
 ## Compatibility note
